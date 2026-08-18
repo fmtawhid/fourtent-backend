@@ -95,7 +95,8 @@
                                         <li><a href="{{ route('about') }}">About Us</a></li>
                                         <li class=""><a href="{{ route('blog') }}">Blog</a></li>
                                         <li class=""><a href="{{ route('portfolio') }}">Portfolio</a></li>
-
+                                        <li><a href="{{ route('contact') }}">Contact</a></li>
+                                    </ul>
                                 </nav>
                                 <!-- End Mainmanu Nav -->
                             </div>
@@ -154,7 +155,34 @@
                 <div class="mobileheader">
                     <div class="logo">
                         <a href="{{ route('index') }}">
-                            <img src="assets/images/logo/keystoke.svg" alt="Logo images">
+                            @if(setting('site_logo'))
+                                <img src="{{ asset(setting('site_logo')) }}" alt="{{ setting('site_name') ?: 'Site Logo' }}" style="max-height: 50px; width: auto;">
+                            @else
+                                <svg width="281px" height="60px" viewBox="0 0 281 60" version="1.1">
+                                    <title>Logo</title>
+                                    <desc>Created with Sketch.</desc>
+                                    <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                        <g transform="translate(-315.000000, -40.000000)">
+                                            <g>
+                                                <g id="logo" transform="translate(315.000000, 40.000000)">
+                                                    <text id="Keystroke-Startup-la" font-family="DMSans-Bold, DM Sans" font-size="20" font-weight="bold" fill="#000248">
+                                                        <tspan x="75" y="24">{{ setting('site_name') ?: 'Fourtent' }}</tspan>
+                                                        <tspan x="175.14" y="24.5001221" font-family="DMSans-Regular, DM Sans" font-weight="normal"></tspan>
+                                                        <tspan x="76.16" y="49.5001221" font-family="DMSans-Regular, DM Sans" font-size="18" font-weight="normal">{{ setting('site_tagline') ?: 'Growth studio' }}</tspan>
+                                                    </text>
+                                                    <g id="Favicon">
+                                                        <rect id="Base" fill="#702FFF" x="0" y="0" width="60" height="60" rx="14"></rect>
+                                                        <g id="Group-3" transform="translate(15.000000, 11.000000)">
+                                                            <circle id="icon-oval-lg" class="icon-oval-lg" stroke="#FFFFFF" stroke-width="7" cx="15" cy="15" r="11.5"></circle>
+                                                            <circle id="icon-oval-sm" class="icon-oval-sm" fill="#FFFFFF" cx="4" cy="34" r="4"></circle>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </svg>
+                            @endif
                         </a>
                     </div>
                     <a class="close-menu" href="#"></a>
@@ -166,16 +194,14 @@
                         </li>
                         <li class="has-children"><a href="{{ route('services') }}">Services</a>
                             <ul class="submenu">
-                                <li><a href="{{ route('services') }}">Services</a></li>
-                                <li><a href="{{ route('services') }}">Services Two</a></li>
-                                <li><a href="{{ route('services') }}">Services Details</a></li>
+                                @foreach ($services as $service)
+                                    <li><a href="{{ route('service-details', $service->slug) }}">{{ $service->name }}</a></li>
+                                @endforeach
                             </ul>
                         </li>
                         <li><a href="{{ route('about') }}">About Us</a></li>
-                        <li class=""><a href="{{ route('blog') }}">Blog</a>
-                            
-                        </li>
-
+                        <li class=""><a href="{{ route('blog') }}">Blog</a></li>
+                        <li class=""><a href="{{ route('portfolio') }}">Portfolio</a></li>
                         <li><a href="{{ route('contact') }}">Contact</a></li>
                     </ul>
                 </div>
@@ -201,12 +227,11 @@
                         <!-- Start Left Bar  -->
                         <div class="col-lg-5 col-xl-6 col-12">
                             <ul class="main-navigation">
-                                <li><a href="index.html
-">Digital Agency</a></li>
-                                <li><a href="home-02.html">Creative Agency</a></li>
-                                <li><a href="home-03.html">Personal Portfolio</a></li>
-                                <li><a href="home-04.html">Home Startup</a></li>
-                                <li><a href="home-05.html">Corporate Agency</a></li>
+                                @foreach ($sidebar_blogs->take(5) as $post)
+                                    <li><a href="{{ route('blog-details', $post->slug) }}">{{ Str::limit($post->title, 20) }}</a></li>
+                                @endforeach
+
+                                
                             </ul>
                         </div>
                         <!-- End Left Bar  -->
@@ -267,14 +292,24 @@
                         <div class="row">
                             <div class="col-lg-12">
                                 <ul class="ft-social-share d-flex justify-content-center liststyle flex-wrap">
-                                    <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
-                                    <li><a href="#"><i class="fab fa-x-twitter"></i></a></li>
-                                    <li><a href="#"><i class="fab fa-pinterest-p"></i></a></li>
-                                    <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
-                                    <li><a href="#"><i class="fab fa-instagram"></i></a></li>
-                                    <li><a href="#"><i class="fab fa-vimeo-v"></i></a></li>
-                                    <li><a href="#"><i class="fab fa-dribbble"></i></a></li>
-                                    <li><a href="#"><i class="fab fa-behance"></i></a></li>
+                                    @if(setting('facebook'))
+                                        <li><a href="{{ setting('facebook') }}"><i class="fab fa-facebook-f"></i></a></li>
+                                    @endif
+                                    @if(setting('twitter'))
+                                        <li><a href="{{ setting('twitter') }}"><i class="fab fa-x-twitter"></i></a></li>
+                                    @endif
+                                    @if(setting('pinterest'))
+                                        <li><a href="{{ setting('pinterest') }}"><i class="fab fa-pinterest-p"></i></a></li>
+                                    @endif
+                                    @if(setting('linkedin'))
+                                        <li><a href="{{ setting('linkedin') }}"><i class="fab fa-linkedin-in"></i></a></li>
+                                    @endif
+                                    @if(setting('instagram'))
+                                        <li><a href="{{ setting('instagram') }}"><i class="fab fa-instagram"></i></a></li>
+                                    @endif
+                                    @if(setting('youtube'))
+                                        <li><a href="{{ setting('youtube') }}"><i class="fab fa-youtube"></i></a></li>
+                                    @endif
                                 </ul>
                             </div>
                         </div>
@@ -308,12 +343,10 @@
                                     <h6 class="title">Services</h6>
                                     <div class="footer-menu-container">
                                         <ul class="ft-menu liststyle link-hover">
-                                            <li><a href="#">Video Editing</a></li>
-                                            <li><a href="#">Digital Marketing</a></li>
-                                            <li><a href="#">Social Media Growth</a></li>
-                                            <li><a href="#">Data Analytics</a></li>
-                                            <li><a href="#">Campaign Strategy</a></li>
-                                            <li><a href="#">Brand Storytelling</a></li>
+                                            @foreach ($services->take(4) as $service)
+                                                <li><a href="{{ route('service-details', $service->slug) }}">{{ $service->name }}</a></li>
+                                            @endforeach
+                                            
                                         </ul>
                                     </div>
                                 </div>
@@ -326,9 +359,9 @@
                                     <h6 class="title">Resourses</h6>
                                     <div class="footer-menu-container">
                                         <ul class="ft-menu liststyle link-hover">
-                                            <li><a href="blog.html">Blog</a></li>
-                                            <li><a href="case-study.html">Case Studies</a></li>
-                                            <li><a href="portfolio.html">Portfolio</a></li>
+                                            <li><a href="{{ route('blog') }}">Blog</a></li>
+                                            <li><a href="{{ route('portfolio') }}">Portfolio</a></li>
+                                            <li><a href="{{ route('about') }}">About Us</a></li>
                                         </ul>
                                     </div>
                                 </div>
@@ -341,8 +374,8 @@
                                     <h6 class="title">Support</h6>
                                     <div class="footer-menu-container">
                                         <ul class="ft-menu liststyle link-hover">
-                                            <li><a href="contact.html">Contact</a></li>
-                                            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                                            <li><a href="{{ route('contact') }}">Contact</a></li>
+                                            <li><a href="#">Privacy Policy</a></li>
                                             <li><a href="#">Sitemap</a></li>
                                         </ul>
                                     </div>

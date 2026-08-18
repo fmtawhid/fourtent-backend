@@ -11,7 +11,7 @@
                             <div class="col-lg-12 col-12">
                                 <div class="content text-center">
                                     <h1 class="axil-display-1 mb--60 mb_sm--30 mb_md--30 wow slideFadeInUp" data-wow-duration="1s" data-wow-delay="500ms">Video editing, digital marketing & data analytics</h1>
-                                    <a class="axil-button btn-large btn-transparent wow slideFadeInUp" data-wow-duration="1s" data-wow-delay="800ms" href="#"><span
+                                    <a class="axil-button btn-large btn-transparent wow slideFadeInUp" data-wow-duration="1s" data-wow-delay="800ms" href="{{ route('portfolio') }}"><span
                                             class="button-text">See Our Work</span><span class="button-icon"></span></a>
                                 </div>
                             </div>
@@ -82,67 +82,42 @@
                         </div>
                     </div>
                     <div class="row">
+                        @foreach ($services->take(6) as $service)
+                            @php
+                                $serviceIconFile = 'assets/images/icons/icon-' . (($loop->index % 6) + 1) . '.svg';
+                                $serviceTone = match ($loop->index % 3) {
+                                    1 => 'gradient-color-02 space-to-top',
+                                    2 => 'gradient-color-03 space-to-top2',
+                                    default => 'gradient-color-04',
+                                };
+                            @endphp
 
-                        <!-- Start Single Service -->
-                        <div class="col-lg-4 col-md-6 col-sm-6 col-12 move-up wow">
-                            <div class="axil-service text-center axil-control paralax-image service-bg-gray">
-                                <div class="inner">
-                                    <div class="icon gradient-color-04">
-                                        <div class="icon-inner">
-                                            <img src="assets/images/icons/layer.svg" alt="Icon Images">
-                                            <div class="image-2"><img src="assets/images/icons/icon-03.svg" alt="Shape Images"></div>
+                            <!-- Start Single Service -->
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12 move-up wow">
+                                <div class="axil-service text-center axil-control paralax-image service-bg-gray {{ $loop->index % 3 === 0 ? '' : ($loop->index % 3 === 1 ? 'space-to-top' : 'space-to-top2') }}">
+                                    <div class="inner">
+                                        <div class="icon {{ $serviceTone }}">
+                                            <div class="icon-inner">
+                                                <img src="assets/images/icons/layer.svg" alt="Icon Images">
+                                                <div class="image-2 text-white" style="font-size: 25px;">
+                                                    @if(str_contains($service->icon, 'fa-'))
+                                                        <i class="{{ $service->icon }}" aria-hidden="true"></i>
+                                                    @else
+                                                        <img src="{{ asset($serviceIconFile) }}" alt="{{ $service->name }}">
+                                                    @endif
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="content">
-                                        <h4 class="title wow"><a href="single-service.html">Video Editing</a></h4>
-                                        <p class="wow">We craft sharp, engaging videos that turn attention into action for brands, founders, and digital campaigns.</p>
-                                        <a class="axil-button" data-hover="Learn More" href="single-service.html">Learn More</a>
+                                        <div class="content">
+                                            <h4 class="title wow"><a href="{{ route('service-details', $service->slug) }}">{{ $service->name }}</a></h4>
+                                            <p class="wow">{{ $service->short_description }}</p>
+                                            <a class="axil-button" data-hover="Learn More" href="{{ route('service-details', $service->slug) }}">Learn More</a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <!-- End Single Service -->
-
-                        <!-- Start Single Service -->
-                        <div class="col-lg-4 col-md-6 col-sm-6 col-12 move-up wow">
-                            <div class="axil-service text-center axil-control paralax-image service-bg-gray space-to-top">
-                                <div class="inner">
-                                    <div class="icon gradient-color-02">
-                                        <div class="icon-inner">
-                                            <img src="assets/images/icons/layer.svg" alt="Icon Images">
-                                            <div class="image-2"><img src="assets/images/icons/icon-02.svg" alt="Shape Images"></div>
-                                        </div>
-                                    </div>
-                                    <div class="content">
-                                        <h4 class="title wow"><a href="single-service.html">Digital Marketing</a>
-                                        </h4>
-                                        <p class="wow">We build conversion-focused marketing strategies across social media, ads, funnels, and audience growth.</p>
-                                        <a class="axil-button" data-hover="Learn More" href="single-service.html">Learn More</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- End Single Service -->
-
-                        <!-- Start Single Service -->
-                        <div class="col-lg-4 col-md-6 col-sm-6 col-12 move-up wow">
-                            <div class="axil-service text-center axil-control active paralax-image service-bg-gray space-to-top2">
-                                <div class="inner">
-                                    <div class="icon gradient-color-03">
-                                        <div class="icon-inner">
-                                            <img src="assets/images/icons/layer.svg" alt="Icon Images">
-                                            <div class="image-2"><img src="assets/images/icons/icon-03.svg" alt="Shape Images"></div>
-                                        </div>
-                                    </div>
-                                    <div class="content">
-                                        <h4 class="title wow"><a href="single-service.html">Data Analytics</a></h4>
-                                        <p class="wow">We turn raw numbers into clear insights, helping businesses track performance and make smarter decisions.</p>
-                                        <a class="axil-button" data-hover="Learn More" href="single-service.html">Learn More</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- End Single Service -->
+                            <!-- End Single Service -->
+                        @endforeach
                     </div>
                 </div>
             </div>
@@ -161,7 +136,7 @@
                         <div class="col-lg-7 col-md-12">
                             <div class="messonry-button text-start text-lg-end">
                                 <button data-filter="*" class="is-checked"><span class="filter-text">All</span></button>
-                                @foreach ($portfolios_types as $type)
+                                @foreach ($portfolios_types->take(3) as $type)
                                     <button data-filter=".type-{{ $type->id }}"><span class="filter-text">{{ $type->name }}</span></button>
                                 @endforeach
                             </div>
@@ -170,7 +145,7 @@
                     <div class="row">
                         <div class="col-lg-12">
                             <div class="mesonry-list grid-metro3 mt--20">
-                                @forelse ($portfolios as $portfolio)
+                                @forelse ($portfolios->take(6) as $portfolio)
                                     <!-- Start Single Portfolio -->
                                     <div class="portfolio portfolio_style--1 axil-control portfolio-33-33 type-{{ $portfolio->type_id }} {{ $loop->first ? 'active' : '' }}">
                                         <div class="inner move-up wow">
@@ -193,7 +168,7 @@
                                 @endforelse
                             </div>
                             <div class="view-all-portfolio-button mt--60 text-center move-up wow">
-                                <a class="axil-button btn-extra-large btn-transparent" href="#"><span
+                                <a class="axil-button btn-extra-large btn-transparent" href="{{ route('portfolio') }}"><span
                                         class="button-text">Discover
                                         More Projects</span><span class="button-icon"></span></a>
                             </div>
@@ -228,9 +203,9 @@
                                 <div class="col-lg-6 col-md-6 col-sm-6 col-6">
                                     <div class="axil-counterup text-center counter-1 move-up wow">
                                         <div class="icon">
-                                            <img src="assets/images/counterup/shape-01.png" alt="Shape Images">
+                                            <img src="{{ asset('assets/images/counterup/shape-01.png') }}" alt="Shape Images">
                                         </div>
-                                        <h3 class="count">4</h3>
+                                        <h3 class="count">{{ $indexData->counter1 ?? '20' }}</h3>
                                         <p>Years of growth</p>
                                     </div>
                                 </div>
@@ -240,9 +215,9 @@
                                 <div class="col-lg-6 col-md-6 col-sm-6 col-6">
                                     <div class="axil-counterup text-center color-style-two mt--60 mt_mobile--40 move-up wow">
                                         <div class="icon">
-                                            <img src="assets/images/counterup/shape-02.png" alt="Shape Images">
+                                            <img src="{{ asset('assets/images/counterup/shape-02.png') }}" alt="Shape Images">
                                         </div>
-                                        <h3 class="count">250</h3>
+                                        <h3 class="count">{{ $indexData->counter2 ?? '250' }}</h3>
                                         <p>Projects delivered</p>
                                     </div>
                                 </div>
@@ -252,9 +227,9 @@
                                 <div class="col-lg-6 col-md-6 col-sm-6 col-6">
                                     <div class="axil-counterup text-center color-style-three mt_mobile--40 move-up wow">
                                         <div class="icon">
-                                            <img src="assets/images/counterup/shape-03.png" alt="Shape Images">
+                                            <img src="{{ asset('assets/images/counterup/shape-03.png') }}" alt="Shape Images">
                                         </div>
-                                        <h3 class="count">80</h3>
+                                        <h3 class="count">{{ $indexData->counter3 ?? '80' }}</h3>
                                         <p>Campaigns launched</p>
                                     </div>
                                 </div>
@@ -264,9 +239,9 @@
                                 <div class="col-lg-6 col-md-6 col-sm-6 col-6">
                                     <div class="axil-counterup text-center color-style-four mt--60 mt_mobile--40 move-up wow">
                                         <div class="icon">
-                                            <img src="assets/images/counterup/shape-04.png" alt="Shape Images">
+                                            <img src="{{ asset('assets/images/counterup/shape-04.png') }}" alt="Shape Images">
                                         </div>
-                                        <h3 class="count">96</h3>
+                                        <h3 class="count">{{ $indexData->counter4 ?? '95' }}</h3>
                                         <p>Client retention</p>
                                     </div>
                                 </div>
@@ -294,7 +269,7 @@
                     </div>
                     <div class="testimonial-activation">
                         <div class="row axil-testimonial-single">
-                            @forelse ($testimonials as $testimonial)
+                            @forelse ($testimonials->take(2) as $testimonial)
                                 <!-- Start Single Testimonial -->
                                 <div class="col-lg-6 mt--60">
                                     <div class="axil-testimonial {{ $loop->first ? 'active' : '' }} move-up wow">
@@ -304,7 +279,7 @@
                                                     @if($testimonial->image)
                                                         <img src="{{ asset($testimonial->image) }}" alt="{{ $testimonial->name }}">
                                                     @else
-                                                        <img src="assets/images/testimonial/client-default.jpg" alt="{{ $testimonial->name }}">
+                                                        <img src="{{ asset('assets/images/testimonial/client-01.png') }}" alt="{{ $testimonial->name }}">
                                                     @endif
                                                 </div>
                                                 <div class="client-info">
@@ -330,52 +305,6 @@
             </div>
             <!-- End Testimonial Area -->
 
-            <!-- Start Team Area -->
-            <div class="axil-team-area shape-position ax-section-gap bg-color-white">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-lg-6 col-xl-6">
-                            <div class="thumbnail">
-                                <div class="image">
-                                    <img src="assets/images/team/team-group.png" alt="Team Images">
-                                </div>
-                                <div class="total-team-button">
-                                    <a href="team.html"><span>20+</span></a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-5 col-xl-5 offset-xl-1 mt_md--40 mt_sm--40">
-                            <div class="content">
-                                <div class="inner">
-                                    <div class="section-title text-start">
-                                        <span class="sub-title extra08-color wow" data-splitting>our team</span>
-                                        <h2 class="title wow" data-splitting>Creative thinkers. Strategic doers. Growth focused.</h2>
-                                        <p class="subtitle-2 wow pr--0" data-splitting>Our Fourtent team combines creative production, digital strategy, and performance analysis to turn brand goals into measurable results.</p>
-                                        <div class="axil-button-group mt--40">
-                                            <a class="axil-button btn-large btn-transparent" href="team.html"><span
-                                                    class="button-text">Meet the Team</span><span
-                                                    class="button-icon"></span></a>
-                                            <a class="axil-button axil-link-button" href="#">Join Us</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="shape-group">
-                    <div class="shape shape-1 customOne">
-                        <i class="icon icon-shape-06"></i>
-                    </div>
-                    <div class="shape shape-2">
-                        <i class="icon icon-shape-13"></i>
-                    </div>
-                    <div class="shape shape-3">
-                        <i class="icon icon-shape-14"></i>
-                    </div>
-                </div>
-            </div>
-            <!-- End Team Area -->
 
             <!-- Start Blog Area -->
             <div class="axil-blog-area ax-section-gap bg-color-lightest">
@@ -390,7 +319,7 @@
                         </div>
                     </div>
                     <div class="row blog-list-wrapper mt--20">
-                        @foreach($blogs as $blog)
+                        @foreach($blogs->take(2) as $blog)
                         <!-- Start Blog Area -->
                         <div class="col-lg-6 col-md-6 col-12">
                             <div class="axil-blog axil-control mt--40 active move-up wow">
@@ -398,8 +327,8 @@
                                     <div class="content-wrap paralax-image">
                                         <div class="inner">
                                             <!-- <span class="category">DEMO</span> -->
-                                            <h5 class="title"><a href="{{ route('blog-details', $blog->slug) }}">{{ $blog->title }}</a></h5>
-                                            <p class="subtitle-3">{{ Str::limit(strip_tags($blog->description), 150) }}</p>
+                                            <h5 class="title"><a href="{{ route('blog-details', $blog->slug) }}">{{ Str::limit($blog->title, 40) }}</a></h5>
+                                            <p class="subtitle-3">{{ Str::limit(strip_tags($blog->description), 100) }}</p>
 
                                             
                                         </div>
@@ -429,11 +358,11 @@
                                 <div class="section-title text-center">
                                     <span class="sub-title extra04-color wow" data-splitting>Let's work together</span>
                                     <h2 class="title wow" data-splitting>Need a growth partner for your next campaign?</h2>
-                                    <a class="axil-button btn-large btn-transparent" href="#"><span
+                                    <a class="axil-button btn-large btn-transparent" href="{{ route('contact') }}"><span
                                 class="button-text">Estimate Project</span><span class="button-icon"></span></a>
                                     <div class="callto-action">
                                         <span class="text wow" data-splitting>Or call us now</span>
-                                        <span class="wow" data-splitting><i class="fal fa-phone-alt"></i> <a href="tel:+8801700000000">+880 1700-000000</a></span>
+                                        <span class="wow" data-splitting><i class="fal fa-phone-alt"></i> <a href="tel:{{ setting('phone') }}"> {{ setting('phone') }}</a></span>
                                     </div>
                                 </div>
                             </div>

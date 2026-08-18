@@ -2,9 +2,10 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\View;
+use App\Models\Blog;
 use App\Models\Service;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,7 +22,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Share active services with all views
+        // Share active services and published blog posts with all views
         View::share('services', Service::where('status', true)->get());
+        View::share('sidebar_blogs', Blog::where('status', 'published')->latest()->limit(6)->get());
     }
 }

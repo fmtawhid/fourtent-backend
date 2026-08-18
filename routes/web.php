@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BrandController;
@@ -36,6 +37,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified'])->group(
     Route::resource('categories', CategoryController::class);
     Route::resource('blogs', BlogController::class);
     Route::resource('brands', BrandController::class);
+    Route::resource('abouts', AboutController::class);
     Route::resource('types', TypeController::class);
     Route::resource('services', ServiceController::class);
     Route::resource('portfolios', PortfolioController::class);

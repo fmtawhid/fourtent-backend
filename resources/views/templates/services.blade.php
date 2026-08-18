@@ -66,7 +66,7 @@
                                         <div class="icon">
                                             <div class="icon-inner">
                                                 <img src="assets/images/icons/layer.svg" alt="Icon Images">
-                                                <div class="image-2">
+                                                <div class="image-2 text-white" style="font-size: 25px;">
                                                     @if(str_contains($service->icon, 'fa-'))
                                                         <i class="{{ $service->icon }}"></i>
                                                     @else

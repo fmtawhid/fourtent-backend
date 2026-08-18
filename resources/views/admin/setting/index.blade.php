@@ -277,35 +277,7 @@
             </div>
         </div>
 
-        <!-- ======================================== -->
-        <!-- GOOGLE ANALYTICS & MAP -->
-        <!-- ======================================== -->
-        <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 mb-6">
-            <div class="pb-4 border-b border-slate-100 mb-6">
-                <h3 class="text-[16px] font-semibold text-slate-900 flex items-center gap-2">
-                    <i data-lucide="activity" class="w-5 h-5"></i>
-                    Analytics & Maps
-                </h3>
-            </div>
 
-            <div class="grid grid-cols-1 gap-5">
-                <div>
-                    <label for="google_analytics" class="block text-[12px] font-medium text-slate-700 mb-2">Google Analytics Code</label>
-                    <textarea id="google_analytics" name="google_analytics" rows="3" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-[13px] text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-200 font-mono text-[11px]" placeholder="Paste your Google Analytics tracking code">{{ old('google_analytics', $setting->google_analytics) }}</textarea>
-                    @error('google_analytics')
-                        <p class="mt-2 text-[11px] text-red-500">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <div>
-                    <label for="google_map" class="block text-[12px] font-medium text-slate-700 mb-2">Google Map Embed Code</label>
-                    <textarea id="google_map" name="google_map" rows="3" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-[13px] text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-200 font-mono text-[11px]" placeholder="Paste your Google Map embed code">{{ old('google_map', $setting->google_map) }}</textarea>
-                    @error('google_map')
-                        <p class="mt-2 text-[11px] text-red-500">{{ $message }}</p>
-                    @enderror
-                </div>
-            </div>
-        </div>
 
         <!-- ======================================== -->
         <!-- SUBMIT BUTTON -->

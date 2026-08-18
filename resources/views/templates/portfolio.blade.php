@@ -52,112 +52,32 @@
                         <div class="col-lg-7 col-md-12">
                             <div class="messonry-button text-start text-lg-end">
                                 <button data-filter="*" class="is-checked"><span class="filter-text">All</span></button>
-                                <button data-filter=".cat--1"><span class="filter-text">Branding</span></button>
-                                <button data-filter=".cat--2"><span class="filter-text">Web</span></button>
-                                <button data-filter=".cat--3"><span class="filter-text">Graphic</span></button>
+                                @foreach($portfolioTypes as $type)
+                                    <button data-filter=".cat--{{ $type->id }}"><span class="filter-text">{{ $type->name }}</span></button>
+                                @endforeach
                             </div>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-lg-12">
                             <div class="mesonry-list grid-metro3 mt--20">
-                                <!-- Start Single Portfolio -->
-                                <div class="portfolio portfolio_style--1 axil-control active portfolio-33-33 cat--1 cat--2">
-                                    <div class="inner move-up wow">
-                                        <div class="thumb paralax-image">
-                                            <a href="single-case-study.html"><img src="assets/images/portfolio/portfolio-01.jpg" alt="Portfolio Images"></a>
-                                        </div>
-                                        <div class="port-overlay-info">
-                                            <div class="hover-action">
-                                                <h4 class="title"><a href="single-case-study.html">Creative
-                                                        Agency</a></h4>
-                                                <span class="category">ios, design</span>
+                                @foreach($portfolios as $portfolio)
+                                    <div class="portfolio portfolio_style--1 axil-control active portfolio-33-33 cat--{{ $portfolio->type_id ?? 0 }}">
+                                        <div class="inner move-up wow">
+                                            <div class="thumb paralax-image">
+                                                <a href="#">
+                                                    <img src="{{ $portfolio->image ?: asset('assets/images/portfolio/portfolio-01.jpg') }}" alt="{{ $portfolio->name }}">
+                                                </a>
+                                            </div>
+                                            <div class="port-overlay-info">
+                                                <div class="hover-action">
+                                                    <h4 class="title"><a href="#">{{ $portfolio->name }}</a></h4>
+                                                    <span class="category">{{ $portfolio->type?->name ?? 'Portfolio' }}</span>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <!-- End Single Portfolio -->
-
-                                <!-- Start Single Portfolio -->
-                                <div class="portfolio portfolio_style--1 axil-control portfolio-33-33 cat--3">
-                                    <div class="inner move-up wow">
-                                        <div class="thumb paralax-image">
-                                            <a href="single-case-study.html"><img src="assets/images/portfolio/portfolio-02.jpg" alt="Portfolio Images"></a>
-                                        </div>
-                                        <div class="port-overlay-info">
-                                            <div class="hover-action">
-                                                <h4 class="title"><a href="single-case-study.html">Rant bike</a></h4>
-                                                <span class="category">Branding</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- End Single Portfolio -->
-
-                                <!-- Start Single Portfolio -->
-                                <div class="portfolio portfolio_style--1 portfolio-33-33 cat--2 cat--3">
-                                    <div class="inner move-up wow">
-                                        <div class="thumb paralax-image">
-                                            <a href="single-case-study.html"><img src="assets/images/portfolio/portfolio-03.jpg" alt="Portfolio Images"></a>
-                                        </div>
-                                        <div class="port-overlay-info">
-                                            <div class="hover-action">
-                                                <h4 class="title"><a href="single-case-study.html">All Volees</a></h4>
-                                                <span class="category">Web application</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- End Single Portfolio -->
-
-                                <!-- Start Single Portfolio -->
-                                <div class="portfolio portfolio_style--1 portfolio-33-33 cat--1 cat--2">
-                                    <div class="inner move-up wow">
-                                        <div class="thumb paralax-image">
-                                            <a href="single-case-study.html"><img src="assets/images/portfolio/portfolio-04.jpg" alt="Portfolio Images"></a>
-                                        </div>
-                                        <div class="port-overlay-info">
-                                            <div class="hover-action">
-                                                <h4 class="title"><a href="single-case-study.html">Larq</a></h4>
-                                                <span class="category">Branding, design</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- End Single Portfolio -->
-
-                                <!-- Start Single Portfolio -->
-                                <div class="portfolio portfolio_style--1 portfolio-33-33 cat--3">
-                                    <div class="inner move-up wow">
-                                        <div class="thumb paralax-image">
-                                            <a href="single-case-study.html"><img src="assets/images/portfolio/portfolio-05.jpg" alt="Portfolio Images"></a>
-                                        </div>
-                                        <div class="port-overlay-info">
-                                            <div class="hover-action">
-                                                <h4 class="title"><a href="single-case-study.html">Rant bike</a></h4>
-                                                <span class="category">Branding</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- End Single Portfolio -->
-
-                                <!-- Start Single Portfolio -->
-                                <div class="portfolio portfolio_style--1 portfolio-33-33 cat--2 cat--3">
-                                    <div class="inner move-up wow">
-                                        <div class="thumb paralax-image">
-                                            <a href="single-case-study.html"><img src="assets/images/portfolio/portfolio-01.jpg" alt="Portfolio Images"></a>
-                                        </div>
-                                        <div class="port-overlay-info">
-                                            <div class="hover-action">
-                                                <h4 class="title"><a href="single-case-study.html">Creative
-                                                        Agency</a></h4>
-                                                <span class="category">ios, design</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- End Single Portfolio -->
+                                @endforeach
                             </div>
                             <div class="view-all-portfolio-button mt--60 text-center">
                                 <a class="axil-button btn-extra-large btn-transparent" href="#"><span

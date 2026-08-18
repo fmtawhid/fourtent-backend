@@ -82,11 +82,21 @@
                                         <div class="content">
                                             <h4 class="title">Phone</h4>
                                             <p>Our customer care is open from Mon-Fri, 10:00 am to 6:00 pm</p>
-                                            <p><a class="axil-link" href="tel:1234567890">(123) 456 7890</a></p>
+                                            <p>
+                                                <a class="axil-link" href="tel:{{ preg_replace('/[^0-9+]/', '', setting('phone') ?? '') }}">
+                                                    {{ setting('phone') ?? '(123) 456 7890' }}
+                                                </a><br>
+                                                <a class="axil-link" href="tel:{{ preg_replace('/[^0-9+]/', '', setting('phone2') ?? '') }}">
+                                                    {{ setting('phone_2') ?? '(123) 456 7890' }}
+                                                </a>
+                                            </p>
                                         </div>
                                     </div>
                                 </div>
                                 <!-- End Single Address  -->
+
+
+
                                 <!-- Start Single Address  -->
                                 <div class="axil-address wow move-up mt--60 mt_sm--30 mt_md--30">
                                     <div class="inner">
@@ -97,7 +107,7 @@
                                             <h4 class="title">Email</h4>
                                             <p>Our support team will get back to in 48-h during standard business hours.
                                             </p>
-                                            <p><a class="axil-link" href="mailto:example@gmail.com">example@gmail.com</a>
+                                            <p><a class="axil-link" href="mailto:{{ setting('email') ?? 'example@gmail.com' }}">{{ setting('email') ?? 'example@gmail.com' }}</a>
                                             </p>
                                         </div>
                                     </div>
@@ -133,70 +143,19 @@
                         </div>
                     </div>
                     <div class="row mt--30">
-
-                        <!-- Start Single Location  -->
-                        <div class="col-lg-3 col-md-6 col-sm-6 col-12">
-                            <div class="axil-office-location mt--30 wow move-up">
-                                <div class="thumbnail">
-                                    <img src="assets/images/inner-image/contact/contact-01.jpg" alt="Location Images">
-                                </div>
-                                <div class="content">
-                                    <h4 class="title">Virginia-HQ</h4>
-                                    <p>435 Pouros Locks <br /> United States</p>
-                                        <a class="axil-button btn-transparent" href="#"><span class="button-text">View on
-                                            Map</span><span class="button-icon"></span></a>
-                                </div>
+                        <div class="col-12">
+                            <div class="map-area">
+                                <iframe
+                                    src="https://www.google.com/maps?q={{ urlencode(setting('address') ?: 'Dhaka, Bangladesh') }}&output=embed"
+                                    width="100%"
+                                    height="450"
+                                    style="border:0; border-radius: 10px;"
+                                    allowfullscreen=""
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
                             </div>
                         </div>
-                        <!-- End Single Location  -->
-
-                        <!-- Start Single Location  -->
-                        <div class="col-lg-3 col-md-6 col-sm-6 col-12">
-                            <div class="axil-office-location mt--30 wow move-up">
-                                <div class="thumbnail">
-                                    <img src="assets/images/inner-image/contact/contact-02.jpg" alt="Location Images">
-                                </div>
-                                <div class="content">
-                                    <h4 class="title">Nevada</h4>
-                                    <p>46 Watsica Creek Suite 071 <br /> United States</p>
-                                        <a class="axil-button btn-transparent" href="#"><span class="button-text">View on
-                                            Map</span><span class="button-icon"></span></a>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- End Single Location  -->
-
-                        <!-- Start Single Location  -->
-                        <div class="col-lg-3 col-md-6 col-sm-6 col-12">
-                            <div class="axil-office-location mt--30 wow move-up">
-                                <div class="thumbnail">
-                                    <img src="assets/images/inner-image/contact/contact-01.jpg" alt="Location Images">
-                                </div>
-                                <div class="content">
-                                    <h4 class="title">Columbia</h4>
-                                    <p>7140 Wehner Tunnel <br /> Washington, D.C</p>
-                                        <a class="axil-button btn-transparent" href="#"><span class="button-text">View on
-                                            Map</span><span class="button-icon"></span></a>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- End Single Location  -->
-
-                        <!-- Start Single Location  -->
-                        <div class="col-lg-3 col-md-6 col-sm-6 col-12">
-                            <div class="axil-office-location mt--30 wow move-up">
-                                <div class="thumbnail">
-                                    <img src="assets/images/inner-image/contact/contact-01.jpg" alt="Location Images">
-                                </div>
-                                <div class="content">
-                                    <h4 class="title">New Mexico</h4>
-                                    <p>10 Maggie Valleys , <br /> United States</p>
-                                        <a class="axil-button btn-transparent" href="#"><span class="button-text">View on
-                                            Map</span><span class="button-icon"></span></a>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- End Single Location  -->
                     </div>
                 </div>
             </div>

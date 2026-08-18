@@ -14,10 +14,10 @@
                                             <h3 class="title"><a href="{{ route('blog-details', $blog->slug) }}">{{ $blog->title }}</a></h3>
                                             <div class="author">
                                                 <div class="author-thumb">
-                                                    <img src="{{ $blog->image ? asset($blog->image) : asset('assets/images/blog/author-01.jpg') }}" alt="{{ $blog->title }}">
+                                                    <img src="{{ asset('assets/images/blog/author-01.jpg') }}" alt="{{ $blog->title }}">
                                                 </div>
                                                 <div class="info">
-                                                    <h6>{{ $blog->category?->name ?? 'Admin' }}</h6>
+                                                    <h6>Admin</h6>
                                                     <ul class="blog-meta">
                                                         <li>{{ $blog->created_at ? $blog->created_at->format('M d, Y') : '' }}</li>
                                                     </ul>
@@ -51,29 +51,20 @@
                             <!-- Start Blog Sidebar  -->
                             <div class="axil-blog-sidebar">
 
-                                <!-- Start Single Widget  -->
-                                <div class="axil-single-widget search">
-                                    <h4 class="title mb--30">Search</h4>
-                                    <div class="inner">
-                                        <form action="{{ route('blog') }}" method="GET" class="blog-search">
-                                            <input type="text" name="search" value="{{ request('search') }}" placeholder="Search…">
-                                            <button type="submit" class="search-button"><i class="fal fa-search"></i></button>
-                                        </form>
-                                    </div>
-                                </div>
-                                <!-- End Single Widget  -->
+                                
 
                                 <!-- Start Single Widget  -->
                                 <div class="axil-single-widget category mt--80 mt_sm--30 mt_md--30 mt_lg--40">
                                     <h4 class="title mb--30">Categories</h4>
                                     <div class="inner">
                                         <ul class="category-list">
-                                            <li><a href="#">Agency news</a></li>
-                                            <li><a href="#">Blog</a></li>
-                                            <li><a href="#">Information technology</a></li>
-                                            <li><a href="#">New ideas</a></li>
-                                            <li><a href="#">Uncategorized</a></li>
-                                            <li><a href="#">Marketing & branding</a></li>
+                                            @foreach ($categories as $categoryItem)
+                                                <li>
+                                                    <a href="{{ route('blog', ['category' => $categoryItem->id]) }}">
+                                                        {{ $categoryItem->name }}
+                                                    </a>
+                                                </li>
+                                            @endforeach
                                         </ul>
                                     </div>
                                 </div>
@@ -85,12 +76,12 @@
                                         <div class="blog-share d-flex flex-wrap">
                                             <span>Follow:</span>
                                             <ul class="social-list d-flex">
-                                                <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
-                                                <li><a href="#"><i class="fab fa-x-twitter"></i></a></li>
-                                                <li><a href="#"><i class="fab fa-instagram"></i></a></li>
-                                                <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
-                                                <li><a href="#"><i class="fab fa-instagram"></i></a></li>
-                                                <li><a href="#"><i class="fab fa-youtube"></i></a></li>
+                                                <li><a href="{{ setting('facebook') }}"><i class="fab fa-facebook-f"></i></a></li>
+                                                <li><a href="{{ setting('twitter') }}"><i class="fab fa-x-twitter"></i></a></li>
+                                                <li><a href="{{ setting('instagram') }}"><i class="fab fa-instagram"></i></a></li>
+                                                <li><a href="{{ setting('linkedin') }}"><i class="fab fa-linkedin-in"></i></a></li>
+                                                <li><a href="{{ setting('instagram') }}"><i class="fab fa-instagram"></i></a></li>
+                                                <li><a href="{{ setting('youtube') }}"><i class="fab fa-youtube"></i></a></li>
                                             </ul>
                                         </div>
                                     </div>
@@ -102,60 +93,23 @@
                                 <div class="axil-single-widget small-post-wrapper mt--80 mt_sm--30 mt_md--30 mt_lg--40">
                                     <h4 class="title mb--30">Recent post</h4>
                                     <div class="inner">
-                                        <!-- Start Related Post  -->
-                                        <div class="small-post">
-                                            <div class="thumbnail">
-                                                <a href="blog-details.html">
-                                                    <img src="assets/images/blog/blog-sm-01.jpg" alt="Blog Image">
-                                                </a>
+                                        @foreach($recentPosts as $recentPost)
+                                            <div class="small-post">
+                                                <div class="thumbnail">
+                                                    <a href="{{ route('blog-details', $recentPost->slug) }}">
+                                                        <img src="{{ $recentPost->image ? asset($recentPost->image) : asset('assets/images/blog/blog-sm-01.jpg') }}" alt="{{ $recentPost->title }}">
+                                                    </a>
+                                                </div>
+                                                <div class="content">
+                                                    <h6><a href="{{ route('blog-details', $recentPost->slug) }}">
+                                                            {{ Str::limit($recentPost->title, 70) }}
+                                                        </a></h6>
+                                                    <ul class="blog-meta">
+                                                        <li>{{ $recentPost->created_at ? $recentPost->created_at->format('M d, Y') : '' }}</li>
+                                                    </ul>
+                                                </div>
                                             </div>
-                                            <div class="content">
-                                                <h6><a href="blog-details.html">
-                                                        Take ownership and question the status quo in.
-                                                    </a></h6>
-                                                <ul class="blog-meta">
-                                                    <li>Aug 27, 2019</li>
-                                                    <li>9 min to read</li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <!-- End Related Post  -->
-                                        <!-- Start Related Post  -->
-                                        <div class="small-post">
-                                            <div class="thumbnail">
-                                                <a href="blog-details.html">
-                                                    <img src="assets/images/blog/blog-sm-03.jpg" alt="Blog Image">
-                                                </a>
-                                            </div>
-                                            <div class="content">
-                                                <h6><a href="blog-details.html">
-                                                        Take ownership and question the status quo in.
-                                                    </a></h6>
-                                                <ul class="blog-meta">
-                                                    <li>Aug 27, 2019</li>
-                                                    <li>9 min to read</li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <!-- End Related Post  -->
-                                        <!-- Start Related Post  -->
-                                        <div class="small-post">
-                                            <div class="thumbnail">
-                                                <a href="blog-details.html">
-                                                    <img src="assets/images/blog/blog-sm-01.jpg" alt="Blog Image">
-                                                </a>
-                                            </div>
-                                            <div class="content">
-                                                <h6><a href="blog-details.html">
-                                                        Take ownership and question the status quo in.
-                                                    </a></h6>
-                                                <ul class="blog-meta">
-                                                    <li>Aug 27, 2019</li>
-                                                    <li>9 min to read</li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <!-- End Related Post  -->
+                                        @endforeach
                                     </div>
                                 </div>
                                 <!-- End Single Widget  -->
@@ -165,17 +119,9 @@
                                     <h4 class="title mb--30">Tags</h4>
                                     <div class="inner">
                                         <ul class="tags-list">
-                                            <li><a href="#">design</a></li>
-                                            <li><a href="#">beauty</a></li>
-                                            <li><a href="#">camera</a></li>
-                                            <li><a href="#">development</a></li>
-                                            <li><a href="#">chicago</a></li>
-                                            <li><a href="#">chicago</a></li>
-                                            <li><a href="#">graphic design</a></li>
-                                            <li><a href="#">film production</a></li>
-                                            <li><a href="#">culinary</a></li>
-                                            <li><a href="#">craft</a></li>
-                                            <li><a href="#">web development</a></li>
+                                            @foreach ($sidebarTags as $tag)
+                                                <li><a href="{{ route('blog', ['search' => $tag]) }}">{{ $tag }}</a></li>
+                                            @endforeach
                                         </ul>
                                     </div>
                                 </div>

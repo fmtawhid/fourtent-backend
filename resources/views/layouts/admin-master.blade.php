@@ -270,70 +270,33 @@
                 </a>
 
 
-                <a
-                    href="#"
-                    class="flex items-center gap-3 px-3 py-3 rounded-md hover:bg-slate-50">
-
-                    <i data-lucide="bell"
-                       class="w-4 h-4 text-slate-500"></i>
-
-                    <span class="text-[12px]">
-                        Notifications
-                    </span>
-
-                </a>
 
 
                 <!-- Account -->
                 <div class="pt-6 pb-2 px-3">
 
                     <p class="text-[11px] font-bold text-slate-400">
-                        ACCOUNT PAGES
+                         PAGES
                     </p>
 
                 </div>
 
 
                 <a
-                    href="#"
+                    href="{{ route('admin.abouts.index') }}"
                     class="flex items-center gap-3 px-3 py-3 rounded-md hover:bg-slate-50">
 
                     <i data-lucide="user"
                        class="w-4 h-4 text-slate-500"></i>
 
                     <span class="text-[12px]">
-                        Profile
+                        About Page
                     </span>
 
                 </a>
 
 
-                <a
-                    href="#"
-                    class="flex items-center gap-3 px-3 py-3 rounded-md hover:bg-slate-50">
-
-                    <i data-lucide="log-in"
-                       class="w-4 h-4 text-slate-500"></i>
-
-                    <span class="text-[12px]">
-                        Sign In
-                    </span>
-
-                </a>
-
-
-                <a
-                    href="#"
-                    class="flex items-center gap-3 px-3 py-3 rounded-md hover:bg-slate-50">
-
-                    <i data-lucide="clipboard-list"
-                       class="w-4 h-4 text-slate-500"></i>
-
-                    <span class="text-[12px]">
-                        Sign Up
-                    </span>
-
-                </a>
+               
 
             </nav>
 
@@ -343,20 +306,25 @@
         <!-- Bottom -->
         <div class="px-4 pb-4 space-y-3">
 
-            <button
-                class="w-full h-9 rounded-md border border-slate-800 text-[12px] font-medium hover:bg-slate-50">
+            <a
+                href="{{ route('index') }}"
+                target="_blank"
+                class="block w-full h-9 rounded-md border border-slate-800 text-[12px] font-medium hover:bg-slate-50 flex items-center justify-center">
 
-                Documentation
+                Visit Website
 
-            </button>
+            </a>
 
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button
+                    type="submit"
+                    class="w-full h-9 rounded-md bg-gradient-to-r from-[#27272a] to-[#36363b] text-white text-[12px] font-semibold shadow-md">
 
-            <button
-                class="w-full h-9 rounded-md bg-gradient-to-r from-[#27272a] to-[#36363b] text-white text-[12px] font-semibold shadow-md">
+                    Logout
 
-                Upgrade to pro
-
-            </button>
+                </button>
+            </form>
 
         </div>
 
@@ -382,7 +350,7 @@
                 <div class="flex items-center gap-3 text-[13px]">
 
                     <span class="text-slate-400">
-                        Pages
+                        Admin
                     </span>
 
                     <span class="text-slate-400">
@@ -390,7 +358,42 @@
                     </span>
 
                     <span class="font-medium text-slate-800">
-                        Dashboard
+                        @php
+                            $routeName = request()->route()->getName();
+                            $breadcrumbMap = [
+                                'admin.dashboard' => 'Dashboard',
+                                'admin.blogs.index' => 'Blog List',
+                                'admin.blogs.create' => 'Create Blog',
+                                'admin.blogs.edit' => 'Edit Blog',
+                                'admin.categories.index' => 'Categories',
+                                'admin.categories.create' => 'Create Category',
+                                'admin.categories.edit' => 'Edit Category',
+                                'admin.brands.index' => 'Brands',
+                                'admin.brands.create' => 'Create Brand',
+                                'admin.brands.edit' => 'Edit Brand',
+                                'admin.services.index' => 'Services',
+                                'admin.services.create' => 'Create Service',
+                                'admin.services.edit' => 'Edit Service',
+                                'admin.portfolios.index' => 'Portfolio',
+                                'admin.portfolios.create' => 'Create Portfolio',
+                                'admin.portfolios.edit' => 'Edit Portfolio',
+                                'admin.types.index' => 'Portfolio Types',
+                                'admin.types.create' => 'Create Type',
+                                'admin.types.edit' => 'Edit Type',
+                                'admin.testimonials.index' => 'Testimonials',
+                                'admin.testimonials.create' => 'Create Testimonial',
+                                'admin.testimonials.edit' => 'Edit Testimonial',
+                                'admin.contact-messages.index' => 'Contact Messages',
+                                'admin.contact-messages.show' => 'View Message',
+                                'admin.newsletter-subscribers.index' => 'Newsletter',
+                                'admin.settings.index' => 'Settings',
+                                'admin.abouts.index' => 'About Page',
+                                'admin.abouts.create' => 'Create About',
+                                'admin.abouts.edit' => 'Edit About',
+                                'profile.edit' => 'Edit Profile',
+                            ];
+                            echo $breadcrumbMap[$routeName] ?? ucfirst(str_replace(['admin.', '.'], [' ', ' '], $routeName));
+                        @endphp
                     </span>
 
                 </div>
@@ -452,26 +455,20 @@
 
                 <!-- Icons -->
 
-                <button>
-                    <i
-                        data-lucide="settings"
-                        class="w-4 h-4 text-slate-500">
-                    </i>
-                </button>
-
-                <button>
-                    <i
-                        data-lucide="bell"
-                        class="w-4 h-4 text-slate-500">
-                    </i>
-                </button>
-
-                <button>
-                    <i
-                        data-lucide="circle-user-round"
-                        class="w-5 h-5 text-slate-500">
-                    </i>
-                </button>
+                <div class="relative">
+                    <button class="user-dropdown-toggle">
+                        <i
+                            data-lucide="circle-user-round"
+                            class="w-5 h-5 text-slate-500">
+                        </i>
+                    </button>
+                    
+                    <div class="user-dropdown-menu hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-slate-200 z-40">
+                        <a href="{{ route('profile.edit') }}" class="block w-full text-left px-4 py-3 text-[12px] text-slate-700 hover:bg-slate-50 rounded-t-lg">
+                            Edit Profile
+                        </a>
+                    </div>
+                </div>
 
             </div>
 
@@ -484,7 +481,7 @@
     <!-- FLOATING SETTINGS -->
     <!-- ================================================= -->
 
-    <button
+    <a href="{{ route('admin.settings.index') }}"
         class="fixed right-5 bottom-5 w-12 h-12 bg-white rounded-full shadow-lg border border-slate-100 flex items-center justify-center z-50">
 
         <i
@@ -492,7 +489,7 @@
             class="w-5 h-5 text-slate-700">
         </i>
 
-    </button>
+</a>
 
 </div>
 
@@ -527,6 +524,21 @@
             const isHidden = portfolioMenu.classList.toggle('hidden');
             portfolioIcon.classList.toggle('rotate-180', !isHidden);
             portfolioToggle.setAttribute('aria-expanded', String(!isHidden));
+        });
+    }
+
+    // User Dropdown
+    const userDropdownToggle = document.querySelector('.user-dropdown-toggle');
+    const userDropdownMenu = document.querySelector('.user-dropdown-menu');
+
+    if (userDropdownToggle && userDropdownMenu) {
+        userDropdownToggle.addEventListener('click', function (e) {
+            e.stopPropagation();
+            userDropdownMenu.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', function () {
+            userDropdownMenu.classList.add('hidden');
         });
     }
 
@@ -589,188 +601,93 @@
     // WEBSITE VIEWS
     // ================================================
 
-    new Chart(
-        document.getElementById('websiteChart'),
-        {
-
-            type: 'bar',
-
-            data: {
-
-                labels: [
-                    'M',
-                    'T',
-                    'W',
-                    'T',
-                    'F',
-                    'S',
-                    'S'
-                ],
-
-                datasets: [
-
+    if (!window.chartInitialized) {
+        const websiteChartEl = document.getElementById('websiteChart');
+        if (websiteChartEl && websiteChartEl.offsetParent !== null) {
+            try {
+                new Chart(
+                    websiteChartEl,
                     {
-
-                        data: [
-                            50,
-                            45,
-                            20,
-                            27,
-                            50,
-                            60,
-                            75
-                        ],
-
-                        backgroundColor: '#43a047',
-
-                        borderRadius: 4,
-
-                        barPercentage: 0.65
-
+                        type: 'bar',
+                        data: {
+                            labels: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+                            datasets: [{
+                                data: [50, 45, 20, 27, 50, 60, 75],
+                                backgroundColor: '#43a047',
+                                borderRadius: 4,
+                                barPercentage: 0.65
+                            }]
+                        },
+                        options: commonOptions
                     }
-
-                ]
-
-            },
-
-            options: commonOptions
-
+                );
+            } catch(e) {}
         }
-    );
+    }
 
 
     // ================================================
     // DAILY SALES
     // ================================================
 
-    new Chart(
-        document.getElementById('salesChart'),
-        {
-
-            type: 'line',
-
-            data: {
-
-                labels: [
-                    'J',
-                    'F',
-                    'M',
-                    'A',
-                    'M',
-                    'J',
-                    'J',
-                    'A',
-                    'S',
-                    'O',
-                    'N',
-                    'D'
-                ],
-
-                datasets: [
-
+    if (!window.chartInitialized) {
+        const salesChartEl = document.getElementById('salesChart');
+        if (salesChartEl && salesChartEl.offsetParent !== null) {
+            try {
+                new Chart(
+                    salesChartEl,
                     {
-
-                        data: [
-                            120,
-                            230,
-                            130,
-                            430,
-                            250,
-                            350,
-                            270,
-                            180,
-                            90,
-                            300,
-                            310,
-                            220
-                        ],
-
-                        borderColor: '#43a047',
-
-                        backgroundColor: '#43a047',
-
-                        borderWidth: 2,
-
-                        pointRadius: 3,
-
-                        pointBackgroundColor: '#43a047',
-
-                        tension: 0.25
-
+                        type: 'line',
+                        data: {
+                            labels: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
+                            datasets: [{
+                                data: [120, 230, 130, 430, 250, 350, 270, 180, 90, 300, 310, 220],
+                                borderColor: '#43a047',
+                                backgroundColor: '#43a047',
+                                borderWidth: 2,
+                                pointRadius: 3,
+                                pointBackgroundColor: '#43a047',
+                                tension: 0.25
+                            }]
+                        },
+                        options: commonOptions
                     }
-
-                ]
-
-            },
-
-            options: commonOptions
-
+                );
+            } catch(e) {}
         }
-    );
+    }
 
 
     // ================================================
     // COMPLETED TASKS
     // ================================================
 
-    new Chart(
-        document.getElementById('tasksChart'),
-        {
-
-            type: 'line',
-
-            data: {
-
-                labels: [
-                    'Apr',
-                    'May',
-                    'Jun',
-                    'Jul',
-                    'Aug',
-                    'Sep',
-                    'Oct',
-                    'Nov',
-                    'Dec'
-                ],
-
-                datasets: [
-
+    if (!window.chartInitialized) {
+        const tasksChartEl = document.getElementById('tasksChart');
+        if (tasksChartEl && tasksChartEl.offsetParent !== null) {
+            try {
+                new Chart(
+                    tasksChartEl,
                     {
-
-                        data: [
-                            50,
-                            40,
-                            300,
-                            220,
-                            500,
-                            250,
-                            400,
-                            220,
-                            500
-                        ],
-
-                        borderColor: '#43a047',
-
-                        backgroundColor: '#43a047',
-
-                        borderWidth: 2,
-
-                        pointRadius: 3,
-
-                        pointBackgroundColor: '#43a047',
-
-                        tension: 0.2
-
+                        type: 'line',
+                        data: {
+                            labels: ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                            datasets: [{
+                                data: [50, 40, 300, 220, 500, 250, 400, 220, 500],
+                                borderColor: '#43a047',
+                                backgroundColor: '#43a047',
+                                borderWidth: 2,
+                                pointRadius: 3,
+                                pointBackgroundColor: '#43a047',
+                                tension: 0.2
+                            }]
+                        },
+                        options: commonOptions
                     }
-
-                ]
-
-            },
-
-            options: commonOptions
-
+                );
+            } catch(e) {}
         }
-    );
+    }
 
 </script>
 
